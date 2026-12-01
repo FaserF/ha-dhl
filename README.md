@@ -1,10 +1,12 @@
 ﻿# DHL Tracking (for Home Assistant) 📦
 
+<!-- ha-marketplace:exclude-start -->
 [![GitHub Release](https://img.shields.io/github/release/FaserF/ha-dhl.svg?style=flat-square)](https://github.com/FaserF/ha-dhl/releases)
 [![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-dhl/latest/dhl.zip?label=Downloads%20(Current%20release)&style=flat-square)](https://github.com/FaserF/ha-dhl/releases)
 [![License](https://img.shields.io/github/license/FaserF/ha-dhl.svg?style=flat-square)](LICENSE)
-[![Home Assistant Marketplace](https://img.shields.io/badge/Home_Assistant-Marketplace-41BDF5.svg?style=flat-square&logo=homeassistant&logoColor=white)](https://www.home-assistant.io)
+[![Home Assistant Marketplace (fka HACS)](https://img.shields.io/badge/Home_Assistant-Marketplace-41BDF5.svg?style=flat-square&logo=homeassistant&logoColor=white)](https://www.home-assistant.io)
 [![CI Orchestrator](https://github.com/FaserF/ha-dhl/actions/workflows/ci-orchestrator.yml/badge.svg)](https://github.com/FaserF/ha-dhl/actions/workflows/ci-orchestrator.yml)
+<!-- ha-marketplace:exclude-end -->
 
 A robust Home Assistant integration for tracking DHL parcels with **zero configuration required by default** (no API key needed for DHL Germany), plus optional support for the official global DHL Developer Portal API.
 
@@ -139,11 +141,12 @@ To prevent rate limits and avoid blocks across both public and official endpoint
 
 ---
 
+<!-- ha-marketplace:exclude-start -->
 ## 📦 Installation
 
-### Home Assistant Marketplace (Recommended)
+### Home Assistant Marketplace (fka HACS) (Recommended)
 
-1. Open **HACS** in Home Assistant.
+1. Open **Home Assistant Marketplace (fka HACS)** in Home Assistant.
 2. Click the three dots in the top right corner and select **Custom repositories**.
 3. Add `https://github.com/FaserF/ha-dhl` with category **Integration**.
 4. Search for **DHL Tracking**, install the integration, and restart Home Assistant.
@@ -155,6 +158,7 @@ To prevent rate limits and avoid blocks across both public and official endpoint
 3. Restart Home Assistant.
 
 ---
+<!-- ha-marketplace:exclude-end -->
 
 ## ⚙️ Configuration
 

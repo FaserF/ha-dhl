@@ -3,5 +3,6 @@
   "render_readme": true,
   "zip_release": true,
   "filename": "dhl.zip",
-  "country": "DE"
+  "country": "DE",
+  "homeassistant": "2026.12.0"
 }

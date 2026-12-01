@@ -1,6 +1,9 @@
 {
   "domain": "dhl",
   "name": "DHL",
+  "categories": [
+    "productivity_information"
+  ],
   "codeowners": [
     "@FaserF"
   ],
@@ -9,7 +12,7 @@
   "integration_type": "service",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/FaserF/ha-dhl/issues",
+  "quality_scale": "platinum",
   "requirements": [],
-  "version": "0.1.0",
-  "quality_scale": "platinum"
+  "version": "0.1.0"
 }
