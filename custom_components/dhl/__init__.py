@@ -6,9 +6,7 @@ import logging
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
-from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers import config_validation as cv
-from homeassistant.helpers.update_coordinator import UpdateFailed
 
 from .const import DOMAIN, PLATFORMS
 from .coordinator import DHLDataUpdateCoordinator
@@ -40,21 +38,17 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     hass.data[DOMAIN][entry.entry_id] = coordinator
 
-    try:
-        await coordinator.async_config_entry_first_refresh()
-    except UpdateFailed as err:
-        if not coordinator.data:
-            raise ConfigEntryNotReady(f"Cannot initialize DHL tracking: {err}") from err
-        _LOGGER.warning(
-            "Initial DHL update failed, but serving cached tracking data. Error: %s",
-            err,
-        )
-
     # Listen for options flow updates (changing tracking numbers or interval)
     entry.async_on_unload(entry.add_update_listener(_async_update_options))
 
     # Set up platforms (sensor, calendar)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+
+    entry.async_create_background_task(
+        hass,
+        coordinator.async_refresh(),
+        f"{DOMAIN}_first_refresh_{entry.entry_id}",
+    )
 
     return True
 

@@ -211,7 +211,9 @@ class DHLDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 self.hass,
                 DOMAIN,
                 ISSUE_ID_RATE_LIMIT,
-                config_entry_id=self.config_entry.entry_id if self.config_entry else None,
+                config_entry_id=self.config_entry.entry_id
+                if self.config_entry
+                else None,
                 is_fixable=False,
                 severity=ir.IssueSeverity.WARNING,
                 translation_key="daily_limit_reached",
@@ -279,7 +281,9 @@ class DHLDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                         self.hass,
                         DOMAIN,
                         ISSUE_ID_AUTH,
-                        config_entry_id=self.config_entry.entry_id if self.config_entry else None,
+                        config_entry_id=self.config_entry.entry_id
+                        if self.config_entry
+                        else None,
                         is_fixable=False,
                         severity=ir.IssueSeverity.ERROR,
                         translation_key="auth_error",
@@ -299,7 +303,9 @@ class DHLDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                         self.hass,
                         DOMAIN,
                         ISSUE_ID_RATE_LIMIT,
-                        config_entry_id=self.config_entry.entry_id if self.config_entry else None,
+                        config_entry_id=self.config_entry.entry_id
+                        if self.config_entry
+                        else None,
                         is_fixable=False,
                         severity=ir.IssueSeverity.WARNING,
                         translation_key="rate_limit_exceeded",
