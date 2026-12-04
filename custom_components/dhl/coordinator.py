@@ -13,6 +13,7 @@ Anti-ban & reliability strategies:
 from __future__ import annotations
 
 import asyncio
+import inspect
 import logging
 import random
 from datetime import datetime, timedelta
@@ -50,6 +51,24 @@ from .const import (
 )
 
 _LOGGER = logging.getLogger(__name__)
+
+_SUPPORTS_ISSUE_CONFIG_ENTRY_ID = (
+    "config_entry_id" in inspect.signature(ir.async_create_issue).parameters
+)
+
+
+def _async_create_issue(
+    hass: HomeAssistant,
+    domain: str,
+    issue_id: str,
+    *,
+    config_entry_id: str | None = None,
+    **kwargs: Any,
+) -> None:
+    """Create a repair issue compatible with HA versions before and after 2026.12."""
+    if _SUPPORTS_ISSUE_CONFIG_ENTRY_ID and config_entry_id is not None:
+        kwargs["config_entry_id"] = config_entry_id
+    ir.async_create_issue(hass, domain, issue_id, **kwargs)
 
 
 class DHLDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
@@ -207,7 +226,7 @@ class DHLDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             )
 
         if not self._force_update and not self._check_daily_quota():
-            ir.async_create_issue(
+            _async_create_issue(
                 self.hass,
                 DOMAIN,
                 ISSUE_ID_RATE_LIMIT,
@@ -277,7 +296,7 @@ class DHLDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 except DHLAuthError as auth_err:
                     _LOGGER.error("DHL Auth Error for %s: %s", clean_nr, auth_err)
                     self.config_entry.async_start_reauth(self.hass)
-                    ir.async_create_issue(
+                    _async_create_issue(
                         self.hass,
                         DOMAIN,
                         ISSUE_ID_AUTH,
@@ -299,7 +318,7 @@ class DHLDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                         "DHL 429 rate limit encountered. Backing off for %d hours.",
                         backoff_hours,
                     )
-                    ir.async_create_issue(
+                    _async_create_issue(
                         self.hass,
                         DOMAIN,
                         ISSUE_ID_RATE_LIMIT,
