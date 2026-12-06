@@ -70,6 +70,7 @@ When you log into your DHL customer account at `dhl.de`, DHL's CIAM identity sys
 > **DHL does NOT provide a public REST API endpoint for automatically fetching your account's shipment list ("Meine Sendungen").**
 
 During reverse-engineering of the DHL tracking single-page application (`/int-verfolgen/` and its bundles `main.*.js`, `ShipmentList.*.js`, `useNolpTheme.*.js`):
+
 1. The shipment list in the browser is maintained inside **Magnolia CMS client-side storage** (`window.frontendSDK.storage`) and URL deep-link parameters (`verfolgenState`).
 2. There is **no server-side REST endpoint** returning all user packages. Public search endpoints (`/int-verfolgen/data/search`) strictly require parcel codes passed via the `piececode` query parameter.
 3. Protected CMS account endpoints (such as `/int-stammdaten/public/postnumber` or `/int-bonus/bonus/account-balance`) return `401 Unauthorized` without full Magnolia browser session headers.
@@ -137,7 +138,6 @@ To prevent rate limits and avoid blocks across both public and official endpoint
 | :--- | :--- | :--- |
 | **Home Assistant Green & Official Hardware** | Recommended hardware foundation for local Home Assistant integrations | [Official Device Page →](https://fabiseitz.de/go/ha-hardware) |
 | **Home Assistant Connect ZBT-1 (Zigbee / Thread)** | Local Zigbee2MQTT, ZHA & Matter-over-Thread wireless mesh | [Official Device Page →](https://fabiseitz.de/go/ha-zigbee) |
-
 
 ---
 
