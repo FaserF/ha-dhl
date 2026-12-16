@@ -12,6 +12,7 @@ from homeassistant.helpers import selector
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .api import DHLAPIClient, DHLAuthError, DHLRateLimitError, decode_jwt_payload
+from .config_flow_base import BaseConfigFlow, BaseOptionsFlow
 from .const import (
     ACCOUNT_MODE_NONE,
     ACCOUNT_MODE_TOKEN,
@@ -48,7 +49,7 @@ def _clean_tracking_list(raw_input: Any) -> list[str]:
     return []
 
 
-class DHLConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
+class DHLConfigFlow(BaseConfigFlow, domain=DOMAIN):
     """Handle a config flow for DHL Tracking."""
 
     VERSION = 1
@@ -176,7 +177,7 @@ class DHLConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     await self.async_set_unique_id(unique_id)
                     self._abort_if_unique_id_configured()
 
-                    return self.async_create_entry(
+                    return await self.async_finish_with_privacy(
                         title=title,
                         data=self._user_input_data,
                     )
@@ -279,7 +280,7 @@ class DHLConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     title = (
                         f"DHL Account ({post_number})" if post_number else "DHL Account"
                     )
-                    return self.async_create_entry(
+                    return await self.async_finish_with_privacy(
                         title=title,
                         data=self._user_input_data,
                     )
@@ -312,7 +313,7 @@ class DHLConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 await self.async_set_unique_id(unique_id)
                 self._abort_if_unique_id_configured()
 
-                return self.async_create_entry(
+                return await self.async_finish_with_privacy(
                     title="DHL Account (Web)",
                     data=self._user_input_data,
                 )
@@ -392,7 +393,7 @@ class DHLConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         )
 
 
-class DHLOptionsFlowHandler(config_entries.OptionsFlow):
+class DHLOptionsFlowHandler(BaseOptionsFlow):
     """Handle DHL options flow."""
 
     def __init__(self, config_entry: config_entries.ConfigEntry) -> None:

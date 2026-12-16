@@ -48,6 +48,13 @@
         "data": {
           "refresh_token": "New Cookie Value (`dhlr0` or `dhla0`)"
         }
+      },
+      "privacy": {
+        "title": "Data Processing & Privacy",
+        "description": "**{integration_name}** — Transparency Summary:\n\n- **Data processed:** {data_scope}\n- **Destination:** {destination}\n- **Update frequency:** {frequency}\n- **Local storage:** {storage}",
+        "data": {
+          "privacy_accepted": "I understand and accept this data processing"
+        }
       }
     },
     "error": {
@@ -56,7 +63,9 @@
       "rate_limit": "DHL API rate limit exceeded (429). Please try again later.",
       "empty_tracking_numbers": "Please provide at least one tracking number or select an account connection option.",
       "empty_token": "Please provide the cookie value of `dhlr0` or `dhla0` from dhl.de.",
-      "empty_code": "Please provide an authorization code from the redirect URL."
+      "empty_code": "Please provide an authorization code from the redirect URL.",
+      "privacy_required": "Please confirm the data processing notice to continue.",
+      "unknown": "Unexpected error occurred."
     },
     "abort": {
       "already_configured": "This DHL account is already configured.",
