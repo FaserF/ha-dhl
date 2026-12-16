@@ -70,6 +70,9 @@
     "abort": {
       "already_configured": "Dieses DHL-Konto ist bereits eingerichtet.",
       "reauth_successful": "Erneute Authentifizierung war erfolgreich."
+    },
+    "progress": {
+      "connecting": "Verbindung wird hergestellt und Konfiguration wird geprüft..."
     }
   },
   "options": {
