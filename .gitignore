@@ -67,3 +67,5 @@ dmypy.json
 custom_components/dhl/__pycache__/
 .ruff_cache/
 *.DS_Store
+node_modules/
+frontend/node_modules/
