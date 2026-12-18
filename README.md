@@ -5,7 +5,7 @@
 [![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-dhl/latest/dhl.zip?label=Downloads%20(Current%20release)&style=flat-square)](https://github.com/FaserF/ha-dhl/releases)
 [![License](https://img.shields.io/github/license/FaserF/ha-dhl.svg?style=flat-square)](LICENSE)
 [![Home Assistant Marketplace (fka HACS)](https://img.shields.io/badge/Home_Assistant-Marketplace-41BDF5.svg?style=flat-square&logo=homeassistant&logoColor=white)](https://www.home-assistant.io)
-[![CI Orchestrator](https://github.com/FaserF/ha-dhl/actions/workflows/ci-orchestrator.yml/badge.svg)](https://github.com/FaserF/ha-dhl/actions/workflows/ci-orchestrator.yml)
+[![CI Orchestrator](https://github.com/FaserF/ha-dhl/actions/workflows/ci.yml/badge.svg)](https://github.com/FaserF/ha-dhl/actions/workflows/ci.yml)
 <!-- ha-marketplace:exclude-end -->
 
 A robust Home Assistant integration for tracking DHL parcels with **zero configuration required by default** (no API key needed for DHL Germany), plus optional support for the official global DHL Developer Portal API.
