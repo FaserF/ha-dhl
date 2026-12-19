@@ -1,11 +1,42 @@
-﻿# DHL Tracking (for Home Assistant) 📦
+<!-- readme:header-start -->
+<!-- ha-marketplace:exclude-start -->
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=03a9f4&height=200&section=header&text=DHL&fontSize=44&fontColor=ffffff&fontAlignY=40&desc=Home%20Assistant%20custom%20component%20for%20DHL%20tracking%20%28DE%20focused%29%20with%20keyless%20REST%20polling...&descAlignY=68&descSize=18" alt="DHL Banner" width="100%">
+</p>
+<!-- ha-marketplace:exclude-end -->
+
+# DHL
 
 <!-- ha-marketplace:exclude-start -->
-[![GitHub Release](https://img.shields.io/github/release/FaserF/ha-dhl.svg?style=flat-square)](https://github.com/FaserF/ha-dhl/releases)
+[![CI](https://github.com/FaserF/ha-dhl/actions/workflows/ci.yml/badge.svg)](https://github.com/FaserF/ha-dhl/actions/workflows/ci.yml)
 [![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-dhl/latest/dhl.zip?label=Downloads%20(Current%20release)&style=flat-square)](https://github.com/FaserF/ha-dhl/releases)
+[![GitHub Release](https://img.shields.io/github/v/release/FaserF/ha-dhl?style=flat-square)](https://github.com/FaserF/ha-dhl/releases)
 [![License](https://img.shields.io/github/license/FaserF/ha-dhl.svg?style=flat-square)](LICENSE)
-[![Home Assistant Marketplace (fka HACS)](https://img.shields.io/badge/Home_Assistant-Marketplace-41BDF5.svg?style=flat-square&logo=homeassistant&logoColor=white)](https://www.home-assistant.io)
-[![CI Orchestrator](https://github.com/FaserF/ha-dhl/actions/workflows/ci.yml/badge.svg)](https://github.com/FaserF/ha-dhl/actions/workflows/ci.yml)
+[![Home Assistant Marketplace (fka HACS)](https://img.shields.io/badge/HA-Marketplace-blue.svg?style=flat-square)](https://my.home-assistant.io/redirect/marketplace_repository/?repository=FaserF/ha-dhl&category=integration)
+[![Add to Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=dhl)
+[![Documentation](https://img.shields.io/badge/docs-Astro_Starlight-blue.svg?style=flat-square)](https://faserf.github.io/ha-dhl/)
+<!-- ha-marketplace:exclude-end -->
+
+Home Assistant custom component for DHL tracking (DE focused) with keyless REST polling, token auth, rate-limit guards, and calendar integration.
+
+## 🧭 Quick Links
+
+| | | | |
+| :--- | :--- | :--- | :--- |
+| [📖 Docs](https://faserf.github.io/ha-dhl/) | [✨ Features](#-features) | [📦 Installation](#-installation) | [🐛 Issues](https://github.com/FaserF/ha-dhl/issues) |
+| [🏠 All HA Projects](https://fabiseitz.de/ha) | [🤝 Contributing](#-contributing) | [❤️ Support](#-support-this-project) | [📄 License](#-license) |
+<!-- readme:header-end -->
+
+<!-- readme:docs-start -->
+## 📖 Documentation & Guides
+
+> Browse the interactive documentation UI at **[https://faserf.github.io/ha-dhl/](https://faserf.github.io/ha-dhl/)** — featuring full-text search, dark/light mode, configuration guides, and FAQ.
+
+[🛡️ Security](https://faserf.github.io/ha-dhl/security/)
+<!-- readme:docs-end -->
+
+<!-- readme:custom-start -->
+[![Downloads (Current release)](https://img.shields.io/github/downloads/FaserF/ha-dhl/latest/dhl.zip?label=Downloads%20(Current%20release)&style=flat-square)](https://github.com/FaserF/ha-dhl/releases)
 <!-- ha-marketplace:exclude-end -->
 
 A robust Home Assistant integration for tracking DHL parcels with **zero configuration required by default** (no API key needed for DHL Germany), plus optional support for the official global DHL Developer Portal API.
@@ -126,7 +157,6 @@ To prevent rate limits and avoid blocks across both public and official endpoint
 <div align="center">
 
 [![GitHub Sponsors](https://img.shields.io/badge/Sponsor%20on-GitHub-%23EA4AAA?style=for-the-badge&logo=github-sponsors&logoColor=white)](https://github.com/sponsors/FaserF)&nbsp;&nbsp;
-[![PayPal](https://img.shields.io/badge/Donate%20via-PayPal-%2300457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/FaserF)
 
 </div>
 
@@ -204,3 +234,53 @@ mypy --ignore-missing-imports --follow-imports=skip custom_components/dhl
 ## 📄 License
 
 This project is licensed under the MIT License.
+<!-- readme:custom-end -->
+
+<!-- readme:install-start -->
+<!-- ha-marketplace:exclude-start -->
+## 📦 Installation
+
+### Home Assistant Marketplace (fka HACS) (Recommended)
+
+1. Open **Home Assistant Marketplace** (or **HACS**) in Home Assistant.
+2. Search for **ha-dhl** (or add `https://github.com/FaserF/ha-dhl` as a custom repository).
+3. Download the integration and restart Home Assistant.
+4. Add the integration via **Settings → Devices & Services → Add Integration** (`dhl`).
+
+> 💡 **Browse all FaserF Home Assistant integrations & add-ons:** [https://fabiseitz.de/ha](https://fabiseitz.de/ha)
+
+<!-- ha-marketplace:exclude-end -->
+<!-- readme:install-end -->
+
+<!-- readme:support-start -->
+## ❤️ Support This Project
+
+> I maintain this project in my **free time** — bug hunting, new features, and testing on real hardware. Every donation helps keep open-source projects independent and 100% free.
+
+<div align="center">
+
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor%20on-GitHub-%23EA4AAA?style=for-the-badge&logo=github-sponsors&logoColor=white)](https://github.com/sponsors/FaserF)&nbsp;&nbsp;
+[![PayPal](https://img.shields.io/badge/Donate%20via-PayPal-%2300457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/FaserF)
+
+</div>
+
+More sponsorship options: [https://fabiseitz.de/sponsor.html](https://fabiseitz.de/sponsor.html)
+<!-- readme:support-end -->
+
+<!-- readme:footer-start -->
+## 🤖 Autonomous Agent Commands
+
+Interact with `faserf-hermes-agent[bot]` in issues and pull requests:
+
+- `@faserf-hermes-agent review` — Request an on-demand automated code review.
+- `@faserf-hermes-agent resolve` — Request autonomous investigation and bugfix PR generation.
+- `@faserf-hermes-agent help` — Display supported commands and capabilities.
+
+## 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome via the [issues page](https://github.com/FaserF/ha-dhl/issues).
+
+## 📄 License
+
+Distributed under the [MIT License](LICENSE).
+<!-- readme:footer-end -->

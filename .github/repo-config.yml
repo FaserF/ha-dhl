@@ -1,0 +1,44 @@
+type: ha-integration
+ha_integration:
+  domain: dhl
+  categories:
+  - productivity_information
+profile: full
+openhands:
+  enabled: true
+  auto_triage: true
+  interactive_commands: true
+code_review:
+  enabled: true
+releases:
+  enabled: true
+permissions:
+  allow_collaborators: true
+  public_actions:
+  - review
+  - help
+  restricted_actions:
+  - resolve
+  - autofix
+  - pause
+  min_ha_version: 2026.11.0
+deprecated: false
+pages:
+  enabled: true
+sponsors:
+  enabled: true
+  github: FaserF
+  paypal: FaserF
+readme:
+  managed: true
+  owner: FaserF
+  repo_name: ha-dhl
+  title: DHL
+  tagline: Home Assistant custom component for DHL tracking (DE focused) with keyless
+    REST polling, token auth, rate-limit guards, and calendar integration.
+  docs_url: https://faserf.github.io/ha-dhl/
+  banner:
+    mode: capsule
+  quick_links: true
+  show_support: true
+  show_agent_commands: true

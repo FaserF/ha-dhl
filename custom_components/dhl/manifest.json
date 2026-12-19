@@ -11,7 +11,7 @@
   "connectivity": [
     "cloud"
   ],
-  "documentation": "https://github.com/FaserF/ha-dhl",
+  "documentation": "https://faserf.github.io/ha-dhl/",
   "integration_type": "service",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/FaserF/ha-dhl/issues",
