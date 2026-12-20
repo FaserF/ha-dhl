@@ -17,6 +17,8 @@
 [![Documentation](https://img.shields.io/badge/docs-Astro_Starlight-blue.svg?style=flat-square)](https://faserf.github.io/ha-dhl/)
 <!-- ha-marketplace:exclude-end -->
 
+DEPRECATED! USE THIS INTEGRATION INSTEAD: https://github.com/ha-parcel-integrations/ha-dhl
+
 Home Assistant custom component for DHL tracking (DE focused) with keyless REST polling, token auth, rate-limit guards, and calendar integration.
 
 ## 🧭 Quick Links
